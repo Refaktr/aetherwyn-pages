@@ -1,0 +1,711 @@
+/* --- Page & Print Setup --- */
+:root {
+    --ink: #2a1d14;
+    --sepia: #4b3728;
+    --accent: #7a3c10;
+    --border: #b38a5b;
+    --fade: rgba(43, 32, 24, 0.08);
+}
+
+html, body { height: 100%; }
+body {
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: #efe7d5; /* parchment base */
+    background-image:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,0.35), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(255,255,255,0.25), transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(0,0,0,0.06), transparent 40%),
+    linear-gradient(transparent 96%, rgba(0,0,0,0.06) 100%);
+}
+
+.sheet {
+    box-sizing: border-box;
+    width: 210mm;       /* A4 width for mobile/tablet */
+    min-height: 297mm;  /* A4 height */
+    margin: 14mm auto;
+    padding: 18mm 18mm 22mm 18mm;
+    position: relative;
+    background: rgba(249, 242, 224, 0.96);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Standard content area for desktop screens */
+@media (min-width: 1024px) {
+    .sheet {
+        width: 210mm;   /* Standard A4 width for better readability */
+        max-width: 90vw; /* Don't exceed 90% of viewport width */
+    }
+}
+
+/* Decorative corner flourishes */
+.sheet:before, .sheet:after {
+    content: "";
+    position: absolute;
+    width: 46mm; height: 46mm;
+    border: 2px solid var(--border);
+    opacity: 0.4;
+    pointer-events: none;
+}
+.sheet:before { top: 6mm; left: 6mm; border-right: 0; border-bottom: 0; border-radius: 12px 0 0 0; }
+.sheet:after  { bottom: 6mm; right: 6mm; border-left: 0; border-top: 0; border-radius: 0 0 12px 0; }
+
+h1, h2, h3 { font-family: 'Cinzel', serif; letter-spacing: 0.5px; margin: 0 0 12px; color: var(--sepia); }
+h1 { font-weight: 800; font-size: 28pt; text-align: center; text-transform: uppercase; }
+h2 { font-weight: 700; font-size: 18pt; text-transform: uppercase; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6px 0; margin-top: 12px; }
+h3 { font-weight: 600; font-size: 14pt; margin-top: 10px; }
+
+.subtitle { text-align: center; font-style: italic; margin: -6px 0 16px; font-size: 12pt; color: #5a4333; }
+
+p { font-size: 12.5pt; line-height: 1.5; margin: 8px 0; }
+p.lead:first-letter { float: left; font-family: 'Cinzel', serif; font-size: 40pt; line-height: 0.9; padding-right: 8px; padding-top: 2px; color: var(--accent); }
+
+.rule { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 10px 0 16px; }
+
+.callout {
+    border: 1px solid var(--border);
+    background: rgba(255, 250, 235, 0.8);
+    padding: 10px 12px;
+    margin: 10px 0 14px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px rgba(179,138,91,0.15);
+}
+.callout em { color: #6a4c39; }
+
+.sig { font-family: 'Cinzel', serif; text-align: right; margin-top: 20px; font-size: 12pt; }
+.sig .seal { display: inline-block; margin-left: 10px; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 10pt; letter-spacing: 1px; }
+
+ul.feather { list-style: none; padding-left: 0; margin: 8px 0 10px; }
+ul.feather li { padding-left: 20px; position: relative; margin: 6px 0; }
+ul.feather li:before {
+    content: "❧"; /* ornamental marker */
+    position: absolute; left: 0; top: 0; opacity: 0.8; font-size: 14pt; color: var(--accent);
+}
+
+blockquote { margin: 10px 0; padding: 8px 14px; background: rgba(0,0,0,0.04); border-left: 3px solid var(--border); font-style: italic; }
+
+.smallcaps { font-variant: small-caps; letter-spacing: 0.5px; }
+
+/* Navigation Bar */
+.nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, var(--sepia) 0%, var(--accent) 100%);
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    padding: 8px 0;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+}
+
+.nav-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(249, 242, 224, 0.95);
+    color: var(--sepia);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 11pt;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 250, 235, 1);
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+}
+
+.nav-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.nav-btn.active {
+    background: var(--accent);
+    color: rgba(249, 242, 224, 0.95);
+    border-color: var(--sepia);
+}
+
+.nav-btn:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s;
+}
+
+.nav-btn:hover:before {
+    left: 100%;
+}
+
+.nav-logo {
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 14pt;
+    color: rgba(249, 242, 224, 0.95);
+    text-decoration: none;
+    margin-right: 20px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+}
+
+.nav-logo:hover {
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Adjust body padding to account for fixed nav */
+body {
+    padding-top: 60px;
+}
+
+/* Content styling */
+.content-item {
+    margin-bottom: 20px;
+}
+
+.content-item h3 a {
+    color: var(--sepia);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.content-item h3 a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.content-meta {
+    margin: 6px 0;
+    font-size: 11pt;
+    color: var(--sepia);
+}
+
+.content-meta-header {
+    margin-bottom: 16px;
+    font-size: 11pt;
+    color: var(--sepia);
+}
+
+.tags {
+    margin-top: 4px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(179, 138, 91, 0.15);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10pt;
+    margin-right: 4px;
+}
+
+.read-more {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+.timeline-entry {
+    margin-bottom: 16px;
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+}
+
+.timeline-entry h3 {
+    color: var(--accent);
+    margin-bottom: 4px;
+}
+
+.content-navigation {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.content-navigation a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.content-navigation a:hover {
+    text-decoration: underline;
+}
+
+.date {
+    font-style: italic;
+    margin-left: 12px;
+}
+
+/* Page breaks for print */
+.page-break { page-break-before: always; break-before: page; }
+
+@media print {
+    body { background: none; padding-top: 0; }
+    .nav-bar { display: none; }
+    .sheet { box-shadow: none; margin: 0; border-radius: 0; width: auto; min-height: auto; border: none; }
+    .sheet:before, .sheet:after { display: none; }
+    .page-break { page-break-before: always; }
+    a[href]:after { content: "" !important; } /* suppress URL printing */
+}
+
+/* === CONTENT MOBILE RESPONSIVENESS === */
+/* Large tablets and small desktops */
+@media screen and (max-width: 1024px) {
+    .sheet {
+        width: 95%;
+        margin: 10mm auto;
+        padding: 15mm 15mm 18mm 15mm;
+    }
+}
+
+/* Tablets */
+@media screen and (max-width: 768px) {
+    .sheet {
+        width: 98%;
+        margin: 8mm auto;
+        padding: 12mm 12mm 15mm 12mm;
+        border-radius: 6px;
+    }
+    
+    .sheet:before, .sheet:after {
+        width: 35mm; 
+        height: 35mm;
+    }
+    
+    h1 { font-size: 24pt; }
+    h2 { font-size: 16pt; }
+    h3 { font-size: 13pt; }
+    
+    p { font-size: 11.5pt; }
+    p.lead:first-letter { font-size: 36pt; }
+    
+    /* Make tags wrap better on mobile */
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 8px;
+    }
+    
+    .tag {
+        font-size: 10pt;
+        padding: 2px 6px;
+        background: rgba(179,138,91,0.15);
+        border-radius: 3px;
+        border: 1px solid var(--border);
+        margin-right: 0; /* Remove margin since we're using flexbox gap */
+    }
+    
+    /* Better spacing for content meta on mobile */
+    .content-meta-header {
+        margin-bottom: 12px;
+    }
+    
+    .content-meta-header .smallcaps {
+        display: block;
+        margin-bottom: 4px;
+    }
+    
+    .date {
+        font-size: 10pt;
+        color: #6a4c39;
+    }
+    
+    /* Improve table-like content on mobile */
+    .content-meta-header span {
+        display: block;
+        margin: 2px 0;
+    }
+}
+
+/* Mobile phones */
+@media screen and (max-width: 480px) {
+    body {
+        background-image: 
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,0.25), transparent 30%),
+        radial-gradient(circle at 80% 0%, rgba(255,255,255,0.2), transparent 40%),
+        linear-gradient(transparent 98%, rgba(0,0,0,0.04) 100%);
+    }
+    
+    .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 8mm 8mm 12mm 8mm;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        min-height: 100vh;
+    }
+    
+    /* Hide decorative corners on mobile for cleaner look */
+    .sheet:before, .sheet:after {
+        display: none;
+    }
+    
+    h1 { 
+        font-size: 20pt; 
+        margin-bottom: 8px;
+        line-height: 1.2;
+    }
+    h2 { 
+        font-size: 14pt; 
+        padding: 4px 0;
+        margin-top: 10px;
+    }
+    h3 { 
+        font-size: 12pt; 
+        margin-top: 8px;
+    }
+    
+    .subtitle { 
+        font-size: 11pt; 
+        margin: -4px 0 12px;
+    }
+    
+    p { 
+        font-size: 11pt; 
+        line-height: 1.4;
+        margin: 6px 0;
+    }
+    
+    p.lead:first-letter { 
+        font-size: 32pt; 
+        padding-right: 6px;
+    }
+    
+    ul.feather li { 
+        padding-left: 18px; 
+        margin: 4px 0;
+        font-size: 11pt;
+    }
+    
+    ul.feather li:before {
+        font-size: 12pt;
+    }
+    
+    blockquote { 
+        padding: 6px 10px; 
+        margin: 8px 0;
+        font-size: 11pt;
+    }
+    
+    .callout {
+        padding: 8px 10px;
+        margin: 8px 0 10px;
+        border-radius: 4px;
+    }
+    
+    .sig { 
+        font-size: 11pt; 
+        margin-top: 15px;
+    }
+    
+    .sig .seal { 
+        padding: 1px 6px; 
+        font-size: 9pt;
+    }
+}
+
+/* Very small screens */
+@media screen and (max-width: 320px) {
+    .sheet {
+        padding: 6mm 6mm 10mm 6mm;
+    }
+    
+    h1 { font-size: 18pt; }
+    h2 { font-size: 13pt; }
+    h3 { font-size: 11pt; }
+    
+    p { font-size: 10.5pt; }
+    p.lead:first-letter { font-size: 28pt; }
+    
+    ul.feather li { font-size: 10.5pt; }
+    blockquote { font-size: 10.5pt; }
+}
+
+/* Landscape phone orientation */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+    .sheet {
+        padding: 6mm 10mm 8mm 10mm;
+    }
+    
+    h1 { font-size: 22pt; }
+    h2 { font-size: 15pt; }
+    p { font-size: 11pt; }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+    /* Larger touch targets for any interactive elements */
+    a, button, .clickable {
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Prevent zoom on input focus */
+    input, textarea, select {
+        font-size: 16px;
+    }
+}
+
+/* === MOBILE NAVIGATION === */
+/* Tablets and small desktops */
+@media screen and (max-width: 1024px) {
+    .nav-container {
+        padding: 0 15px;
+        gap: 10px;
+    }
+    
+    .nav-btn {
+        padding: 6px 12px;
+        font-size: 10pt;
+    }
+    
+    .nav-logo {
+        font-size: 13pt;
+        margin-right: 15px;
+    }
+}
+
+/* Mobile tablets */
+@media screen and (max-width: 768px) {
+    .nav-bar {
+        padding: 6px 0;
+    }
+    
+    .nav-container {
+        padding: 0 10px;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .nav-logo {
+        font-size: 12pt;
+        margin-right: 10px;
+        order: -1;
+        flex-basis: 100%;
+        text-align: center;
+        margin-bottom: 4px;
+    }
+    
+    .nav-btn {
+        padding: 5px 10px;
+        font-size: 9pt;
+        border-radius: 3px;
+        flex: 1;
+        text-align: center;
+        min-width: 70px;
+    }
+    
+    body {
+        padding-top: 80px;
+    }
+}
+
+/* Mobile phones */
+@media screen and (max-width: 480px) {
+    .nav-bar {
+        padding: 6px 0;
+        position: fixed;
+    }
+    
+    .nav-container {
+        padding: 0 8px;
+        gap: 4px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .nav-logo {
+        font-size: 11pt;
+        margin-right: 0;
+        margin-bottom: 4px;
+        flex-basis: 100%;
+        text-align: center;
+        order: -1;
+    }
+    
+    .nav-btn {
+        padding: 6px 8px;
+        font-size: 8.5pt;
+        border-radius: 3px;
+        flex: 1 1 auto;
+        min-width: 65px;
+        max-width: 85px;
+        text-align: center;
+    }
+    
+    body {
+        padding-top: 80px;
+    }
+}
+
+/* Very small screens */
+@media screen and (max-width: 360px) {
+    .nav-btn {
+        font-size: 8pt;
+        padding: 5px 6px;
+        min-width: 55px;
+        max-width: 75px;
+    }
+    
+    .nav-logo {
+        font-size: 10pt;
+    }
+    
+    body {
+        padding-top: 85px;
+    }
+}
+
+/* Landscape phone orientation */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+    .nav-bar {
+        padding: 4px 0;
+    }
+    
+    .nav-container {
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 10px;
+    }
+    
+    .nav-logo {
+        order: 0;
+        margin-right: 15px;
+        margin-bottom: 0;
+        flex-basis: auto;
+    }
+    
+    .nav-btn {
+        flex: none;
+        min-width: 50px;
+        max-width: none;
+    }
+    
+    body {
+        padding-top: 50px;
+    }
+}
+
+/* Touch-friendly navigation improvements */
+@media (hover: none) and (pointer: coarse) {
+    .nav-btn {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .nav-btn:hover:before {
+        left: -100%; /* Disable hover animation on touch devices */
+    }
+    
+    .nav-btn:active {
+        background: var(--accent);
+        color: rgba(249, 242, 224, 0.95);
+        transform: scale(0.95);
+    }
+}
+
+/* --- Pagination Styles --- */
+.pagination {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.pagination-info {
+    margin-bottom: 15px;
+    color: var(--sepia);
+    font-style: italic;
+}
+
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pagination-btn {
+    padding: 8px 12px;
+    background: var(--accent);
+    color: rgba(249, 242, 224, 0.95);
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    font-size: 0.9em;
+}
+
+.pagination-btn:hover {
+    background: var(--sepia);
+    transform: translateY(-1px);
+}
+
+.pagination-current {
+    padding: 8px 12px;
+    background: var(--border);
+    color: var(--ink);
+    border-radius: 3px;
+    font-weight: bold;
+    font-family: inherit;
+    font-size: 0.9em;
+}
+
+@media screen and (max-width: 480px) {
+    .pagination-controls {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .pagination-btn, .pagination-current {
+        padding: 10px 15px;
+        font-size: 1em;
+    }
+}

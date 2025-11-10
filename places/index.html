@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Places of Interest in Aetherwyn - World Builder</title>
+    
+    <!-- Google Fonts for the medieval theme -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="/static/css/base.css">
+    
+    
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">⚜ Aetherwyn Chronicles</a>
+            <a href="/" class="nav-btn ">Home</a>
+            <a href="/about" class="nav-btn ">World</a>
+            <a href="/sessions/" class="nav-btn ">Sessions</a>
+            <a href="/worlds/" class="nav-btn ">Regions</a>
+            <a href="/characters/" class="nav-btn ">People</a>
+            <a href="/places/" class="nav-btn active">Places</a>
+            <a href="/pantheon/" class="nav-btn ">Pantheon</a>
+            <a href="/lore/" class="nav-btn ">History</a>
+        </div>
+    </nav>
+    
+    <div class="sheet">
+        
+<h1>Places of Interest in Aetherwyn</h1>
+<p class="subtitle">Cities, Towns, Villages, and Notable Locations</p>
+
+<div class="rule"></div>
+
+
+    <p class="lead">Discover the places that shape and define our worlds. Each entry below represents a carefully crafted piece of the greater tapestry.</p>
+
+    
+    <!-- Filter Controls for Places -->
+    <div class="filter-controls" style="margin: 20px 0; padding: 15px; background: rgba(139, 69, 19, 0.1); border: 1px solid #8b4513; border-radius: 5px;">
+        <h3 style="margin-top: 0;">Filter Places</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: center;">
+            <div>
+                <label for="search-input" style="font-weight: bold; margin-right: 5px;">Search:</label>
+                <input type="text" id="search-input" placeholder="Search by name or description..." style="padding: 5px; border: 1px solid #8b4513; border-radius: 3px; width: 200px;">
+            </div>
+            <div>
+                <label for="type-filter" style="font-weight: bold; margin-right: 5px;">Type:</label>
+                <select id="type-filter" style="padding: 5px; border: 1px solid #8b4513; border-radius: 3px;">
+                    <option value="">All Types</option>
+                </select>
+            </div>
+            <div>
+                <label for="region-filter" style="font-weight: bold; margin-right: 5px;">Region:</label>
+                <select id="region-filter" style="padding: 5px; border: 1px solid #8b4513; border-radius: 3px;">
+                    <option value="">All Regions</option>
+                </select>
+            </div>
+            <button onclick="clearFilters()" style="padding: 5px 10px; background: #8b4513; color: white; border: none; border-radius: 3px; cursor: pointer;">Clear All</button>
+        </div>
+        <div id="filter-status" style="margin-top: 10px; font-style: italic; color: #8b4513;"></div>
+    </div>
+    
+
+    <h2>Available Places of Interest in Aetherwyn</h2>
+
+    
+    <div class="content-item" 
+         data-title="ashford" 
+         data-description="ashford stands as one of the emerald legion&#39;s most important coastal settlements, a bustling port town where the scent of salt air mingles with the aroma of exotic spices from distant lands. built along a natural harbor on the western coast, ashford has long served as a gateway for trade and travel. though recently freed from the shadow of an infernal smuggling operation, the town has returned to its vibrant, celebratory nature, particularly during its famous festivals.
+"
+         data-type="town"
+         data-region="emerald legion"
+         data-category="coastal port"
+         data-tags="port,coastal,emerald-legion,trading,festival,infernal">
+        
+        <h3><a href="/places/ashford.html">Ashford</a></h3>
+        
+            <p class="subtitle">Major Port Town of the Western Coast</p>
+        
+        
+        <div class="content-meta">
+            
+                <span class="smallcaps">Coastal Port</span>
+            
+            
+                <span class="tags">
+                    
+                        <span class="tag">port</span>, 
+                    
+                        <span class="tag">coastal</span>, 
+                    
+                        <span class="tag">emerald-legion</span>, 
+                    
+                        <span class="tag">trading</span>, 
+                    
+                        <span class="tag">festival</span>, 
+                    
+                        <span class="tag">infernal</span>
+                    
+                </span>
+            
+        </div>
+        
+        
+            <p>Ashford stands as one of the Emerald Legion&#39;s most important coastal settlements, a bustling port town where the scent of salt air mingles with the aroma of exotic spices from distant lands. Built alo...</p>
+        
+        
+        <p><a href="/places/ashford.html" class="read-more">Read More →</a></p>
+    </div>
+    
+    
+        <div class="rule"></div>
+    
+    
+    <div class="content-item" 
+         data-title="dawnmere hollow" 
+         data-description="dawnmere hollow emerges as a location of urgent significance following reports from the magma dragon avis that infernal thieves have fled eastward toward this destination with a stolen ring of immense power. little is currently known about this location beyond its eastern position relative to the coastal dragon caverns, but its selection as a destination by organized infernal forces suggests it holds particular importance or advantage for their mysterious purposes.
+"
+         data-type="location"
+         data-region="emerald legion"
+         data-category="mysterious location"
+         data-tags="location,infernal,mysterious,hollow,destination">
+        
+        <h3><a href="/places/dawnmere-hollow.html">Dawnmere Hollow</a></h3>
+        
+            <p class="subtitle">The Eastern Destination</p>
+        
+        
+        <div class="content-meta">
+            
+                <span class="smallcaps">Mysterious Location</span>
+            
+            
+                <span class="tags">
+                    
+                        <span class="tag">location</span>, 
+                    
+                        <span class="tag">infernal</span>, 
+                    
+                        <span class="tag">mysterious</span>, 
+                    
+                        <span class="tag">hollow</span>, 
+                    
+                        <span class="tag">destination</span>
+                    
+                </span>
+            
+        </div>
+        
+        
+            <p>Dawnmere Hollow emerges as a location of urgent significance following reports from the magma dragon Avis that infernal thieves have fled eastward toward this destination with a stolen ring of immense...</p>
+        
+        
+        <p><a href="/places/dawnmere-hollow.html" class="read-more">Read More →</a></p>
+    </div>
+    
+    
+        <div class="rule"></div>
+    
+    
+    <div class="content-item" 
+         data-title="everbloom" 
+         data-description="everbloom stands as the crown jewel of feywild civilization, a magnificent elvish metropolis built around one of the most stable planar rifts in existence. the city spreads outward in elegant concentric circles from its heart - a grand plaza containing the permanent portal to moonwood gate on the material plane. this ancient gateway has made everbloom the primary hub of inter-planar trade, diplomacy, and academic exchange, drawing scholars and seekers from across multiple dimensions to its prestigious institutes and verdant districts.
+"
+         data-type="city"
+         data-region="the feywild"
+         data-category="arcane capital"
+         data-tags="elvish,magic,arcanum-institute,feywild,planar-rift,academy,healing">
+        
+        <h3><a href="/places/everbloom.html">Everbloom</a></h3>
+        
+            <p class="subtitle">Grand Elvish City of Magic and Nature</p>
+        
+        
+        <div class="content-meta">
+            
+                <span class="smallcaps">Arcane Capital</span>
+            
+            
+                <span class="tags">
+                    
+                        <span class="tag">elvish</span>, 
+                    
+                        <span class="tag">magic</span>, 
+                    
+                        <span class="tag">arcanum-institute</span>, 
+                    
+                        <span class="tag">feywild</span>, 
+                    
+                        <span class="tag">planar-rift</span>, 
+                    
+                        <span class="tag">academy</span>, 
+                    
+                        <span class="tag">healing</span>
+                    
+                </span>
+            
+        </div>
+        
+        
+            <p>Everbloom stands as the crown jewel of Feywild civilization, a magnificent elvish metropolis built around one of the most stable planar rifts in existence. The city spreads outward in elegant concentr...</p>
+        
+        
+        <p><a href="/places/everbloom.html" class="read-more">Read More →</a></p>
+    </div>
+    
+    
+        <div class="rule"></div>
+    
+    
+    <div class="content-item" 
+         data-title="goldenpoint" 
+         data-description="nestled in a valley west of the verdant fields, where the willowman river now flows with renewed vigor, lies the thriving hamlet of goldenpoint. once trapped in an endless autumn curse, the village has been gloriously restored to its natural beauty and prosperity through the heroic actions of a mysterious band of adventurers. the curse that plagued the land for generations has been broken, and life flows freely once more through the fertile soil and rushing waters.
+"
+         data-type="village"
+         data-region="emerald legion"
+         data-category="restored village"
+         data-tags="restored,guardian,emerald-legion,arthur-stag,willowman-river,patron-blessing">
+        
+        <h3><a href="/places/goldenpoint.html">Goldenpoint</a></h3>
+        
+            <p class="subtitle">The Restored Village of the Stag Guardian</p>
+        
+        
+        <div class="content-meta">
+            
+                <span class="smallcaps">Restored Village</span>
+            
+            
+                <span class="tags">
+                    
+                        <span class="tag">restored</span>, 
+                    
+                        <span class="tag">guardian</span>, 
+                    
+                        <span class="tag">emerald-legion</span>, 
+                    
+                        <span class="tag">arthur-stag</span>, 
+                    
+                        <span class="tag">willowman-river</span>, 
+                    
+                        <span class="tag">patron-blessing</span>
+                    
+                </span>
+            
+        </div>
+        
+        
+            <p>Nestled in a valley west of the Verdant Fields, where the Willowman River now flows with renewed vigor, lies the thriving hamlet of Goldenpoint. Once trapped in an endless autumn curse, the village ha...</p>
+        
+        
+        <p><a href="/places/goldenpoint.html" class="read-more">Read More →</a></p>
+    </div>
+    
+    
+        <div class="rule"></div>
+    
+    
+    <div class="content-item" 
+         data-title="moonwood gate" 
+         data-description="moonwood gate, the beating heart of the emerald legion, stands as one of the most
+extraordinary cities in all of aetherwyn. built within and around a colossal world tree
+that grew from the very site where the fracture tore open reality, this spiraling
+metropolis is where races of all kinds gather amidst the verdant embrace of nature&#39;s
+splendor. founded by elven and fey refugees who fled through the newly-opened portal
+in the early years after fracture, it has grown over nearly a millennium into a living
+testament to how catastrophe can become sanctuary. here, elvish grace intertwines with
+the whimsy of the fey and the resilience of those who found hope in a broken world,
+creating a tapestry of wonder and magic unlike any other.
+"
+         data-type="city"
+         data-region="emerald legion"
+         data-category="capital city"
+         data-tags="tree city,feywild portal,emerald legion,fey magic,capital">
+        
+        <h3><a href="/places/moonwood-gate.html">Moonwood Gate</a></h3>
+        
+            <p class="subtitle">The Heart of the Emerald Legion</p>
+        
+        
+        <div class="content-meta">
+            
+                <span class="smallcaps">Capital City</span>
+            
+            
+                <span class="tags">
+                    
+                        <span class="tag">tree city</span>, 
+                    
+                        <span class="tag">feywild portal</span>, 
+                    
+                        <span class="tag">emerald legion</span>, 
+                    
+                        <span class="tag">fey magic</span>, 
+                    
+                        <span class="tag">capital</span>
+                    
+                </span>
+            
+        </div>
+        
+        
+            <p>Moonwood Gate, the beating heart of the Emerald Legion, stands as one of the most
+extraordinary cities in all of Aetherwyn. Built within and around a colossal world tree
+that grew from the very site w...</p>
+        
+        
+        <p><a href="/places/moonwood-gate.html" class="read-more">Read More →</a></p>
+    </div>
+    
+    
+        <div class="rule"></div>
+    
+    
+    <div class="content-item" 
+         data-title="serenity reach" 
+         data-description="serenity reach stands as one of the emerald legion&#39;s most impressive urban achievements - a massive tiered city built in concentric rings that rise like a mountain toward the sky. each ring represents a different social stratum, from the desperate slums at the outer edge to the gleaming palace at the summit. despite its name suggesting peace, serenity reach is a city of stark contrasts where tranquil gardens in the upper tiers overlook the grimy struggles below. the city&#39;s unique architecture follows the natural contours of an ancient hill, with each tier connected by grand staircases, mechanical lifts, and winding paths that showcase both the city&#39;s beauty and its rigid social divisions.
+"
+         data-type="city"
+         data-region="emerald legion"
+         data-category="major city"
+         data-tags="tiered city,emerald legion,urban,rings,social hierarchy">
+        
+        <h3><a href="/places/serenity-reach.html">Serenity Reach</a></h3>
+        
+            <p class="subtitle">The Tiered City of Emerald Legion</p>
+        
+        
+        <div class="content-meta">
+            
+                <span class="smallcaps">Major City</span>
+            
+            
+                <span class="tags">
+                    
+                        <span class="tag">tiered city</span>, 
+                    
+                        <span class="tag">emerald legion</span>, 
+                    
+                        <span class="tag">urban</span>, 
+                    
+                        <span class="tag">rings</span>, 
+                    
+                        <span class="tag">social hierarchy</span>
+                    
+                </span>
+            
+        </div>
+        
+        
+            <p>Serenity Reach stands as one of the Emerald Legion&#39;s most impressive urban achievements - a massive tiered city built in concentric rings that rise like a mountain toward the sky. Each ring represents...</p>
+        
+        
+        <p><a href="/places/serenity-reach.html" class="read-more">Read More →</a></p>
+    </div>
+    
+    
+    
+
+    
+
+
+
+<div class="sig">
+    <span class="smallcaps">Places of Interest in Aetherwyn Archive</span>
+    <span class="seal">6 Entries</span>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const items = document.querySelectorAll('.content-item');
+    const searchInput = document.getElementById('search-input');
+    const typeFilter = document.getElementById('type-filter');
+    const regionFilter = document.getElementById('region-filter');
+    const filterStatus = document.getElementById('filter-status');
+    
+    // Collect unique values for filters
+    const types = new Set();
+    const regions = new Set();
+    
+    items.forEach(item => {
+        const type = item.dataset.type;
+        const region = item.dataset.region;
+        
+        if (type) types.add(type);
+        if (region) regions.add(region);
+    });
+    
+    // Populate filter dropdowns
+    types.forEach(type => {
+        const option = document.createElement('option');
+        option.value = type;
+        option.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+        typeFilter.appendChild(option);
+    });
+    
+    regions.forEach(region => {
+        const option = document.createElement('option');
+        option.value = region;
+        option.textContent = region.split('-').map(word => 
+            word.charAt(0).toUpperCase() + word.slice(1)
+        ).join(' ');
+        regionFilter.appendChild(option);
+    });
+    
+    // Filter function
+    function filterItems() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const selectedType = typeFilter.value.toLowerCase();
+        const selectedRegion = regionFilter.value.toLowerCase();
+        
+        let visibleCount = 0;
+        let lastVisibleItem = null;
+        
+        // First pass: determine visibility of items
+        items.forEach(item => {
+            const title = item.dataset.title;
+            const description = item.dataset.description;
+            const type = item.dataset.type;
+            const region = item.dataset.region;
+            
+            const matchesSearch = !searchTerm || 
+                title.includes(searchTerm) || 
+                description.includes(searchTerm);
+            
+            const matchesType = !selectedType || type === selectedType;
+            
+            const matchesRegion = !selectedRegion || region === selectedRegion;
+            
+            const isVisible = matchesSearch && matchesType && matchesRegion;
+            
+            item.style.display = isVisible ? 'block' : 'none';
+            if (isVisible) {
+                visibleCount++;
+                lastVisibleItem = item;
+            }
+        });
+        
+        // Second pass: manage rule visibility
+        document.querySelectorAll('.rule').forEach(rule => {
+            const prevItem = rule.previousElementSibling;
+            const nextItem = rule.nextElementSibling;
+            
+            // Show rule only if both adjacent items are visible
+            const prevVisible = prevItem && prevItem.classList.contains('content-item') && prevItem.style.display !== 'none';
+            const nextVisible = nextItem && nextItem.classList.contains('content-item') && nextItem.style.display !== 'none';
+            
+            rule.style.display = (prevVisible && nextVisible) ? 'block' : 'none';
+        });
+        
+        // Update status
+        const totalCount = items.length;
+        if (visibleCount === totalCount) {
+            filterStatus.textContent = `Showing all ${totalCount} places`;
+        } else {
+            filterStatus.textContent = `Showing ${visibleCount} of ${totalCount} places`;
+        }
+    }
+    
+    // Attach event listeners
+    searchInput.addEventListener('input', filterItems);
+    typeFilter.addEventListener('change', filterItems);
+    regionFilter.addEventListener('change', filterItems);
+    
+    // Initial status
+    filterStatus.textContent = `Showing all ${items.length} places`;
+});
+
+function clearFilters() {
+    document.getElementById('search-input').value = '';
+    document.getElementById('type-filter').value = '';
+    document.getElementById('region-filter').value = '';
+    
+    document.querySelectorAll('.content-item').forEach(item => {
+        item.style.display = 'block';
+    });
+    
+    document.querySelectorAll('.rule').forEach(rule => {
+        rule.style.display = 'block';
+    });
+    
+    document.getElementById('filter-status').textContent = 
+        `Showing all ${document.querySelectorAll('.content-item').length} places`;
+}
+</script>
+
+
+
+    </div>
+    
+    
+</body>
+</html>

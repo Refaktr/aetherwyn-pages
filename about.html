@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Overview - Aetherwyn Chronicles</title>
+    
+    <!-- Google Fonts for the medieval theme -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="/static/css/base.css">
+    
+    
+<style>
+.tools-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.timeline-section {
+    border: 2px solid #8B4513;
+    padding: 1.5rem;
+    background: #FFF8DC;
+    border-radius: 8px;
+    margin: 2rem 0;
+}
+
+.timeline-section h3 {
+    margin-top: 0;
+    color: #8B4513;
+    border-bottom: 1px solid #CD853F;
+    padding-bottom: 0.5rem;
+}
+
+.tool-section {
+    border: 2px solid #8B4513;
+    padding: 1.5rem;
+    background: #FFF8DC;
+    border-radius: 8px;
+}
+
+.tool-section h3 {
+    margin-top: 0;
+    color: #8B4513;
+    border-bottom: 1px solid #CD853F;
+    padding-bottom: 0.5rem;
+}
+
+.calendar-container {
+    background: white;
+    border: 2px solid #8B4513;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.calendar-header {
+    background: #8B4513;
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.calendar-nav {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.calendar-nav:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.calendar-nav:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.calendar-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.calendar-controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: center;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    background: #ccc;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.toggle-switch.active {
+    background: #8B4513;
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 26px;
+    height: 26px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.toggle-switch.active .toggle-slider {
+    transform: translateX(30px);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1px;
+    background: #8B4513;
+}
+
+.calendar-day-header {
+    background: #CD853F;
+    color: white;
+    padding: 0.5rem;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.calendar-day {
+    background: white;
+    min-height: 80px;
+    padding: 0.5rem;
+    position: relative;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+
+.calendar-day.passed {
+    background: #f5f5f5;
+    color: #999;
+}
+
+.calendar-day.current {
+    background: #FEF3C7;
+    border: 2px solid #F59E0B;
+}
+
+.calendar-day.future {
+    background: white;
+}
+
+.day-number {
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.day-events {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.event {
+    font-size: 0.75rem;
+    padding: 2px 4px;
+    border-radius: 3px;
+    margin-bottom: 1px;
+    line-height: 1.2;
+}
+
+.event.campaign {
+    background: #E6F3FF;
+    color: #1E40AF;
+    border-left: 3px solid #1E40AF;
+}
+
+.event.holiday {
+    background: #FEE2E2;
+    color: #DC2626;
+    border-left: 3px solid #DC2626;
+}
+
+.event.world_event {
+    background: #F3E8FF;
+    color: #7C3AED;
+    border-left: 3px solid #7C3AED;
+}
+
+.event.personal {
+    background: #ECFDF5;
+    color: #059669;
+    border-left: 3px solid #059669;
+}
+
+.month-info {
+    background: #F5F5DC;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    border: 1px solid #CD853F;
+}
+
+.world-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.stat-box {
+    background: #F5F5DC;
+    border: 1px solid #CD853F;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #8B4513;
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.regions-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.region-card {
+    border: 2px solid #8B4513;
+    padding: 1rem;
+    background: linear-gradient(135deg, #FFF8DC 0%, #F5F5DC 100%);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.region-card h4 {
+    margin: 0 0 0.5rem 0;
+    color: #8B4513;
+}
+
+.region-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    .tools-grid, .world-stats, .regions-overview {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline-section {
+        margin: 1rem 0;
+        padding: 1rem;
+    }
+    
+    .calendar-day {
+        min-height: 60px;
+        font-size: 0.8rem;
+    }
+    
+    .event {
+        font-size: 0.7rem;
+    }
+}
+</style>
+
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">⚜ Aetherwyn Chronicles</a>
+            <a href="/" class="nav-btn ">Home</a>
+            <a href="/about" class="nav-btn active">World</a>
+            <a href="/sessions/" class="nav-btn ">Sessions</a>
+            <a href="/worlds/" class="nav-btn ">Regions</a>
+            <a href="/characters/" class="nav-btn ">People</a>
+            <a href="/places/" class="nav-btn ">Places</a>
+            <a href="/pantheon/" class="nav-btn ">Pantheon</a>
+            <a href="/lore/" class="nav-btn ">History</a>
+        </div>
+    </nav>
+    
+    <div class="sheet">
+        
+<h1>The World of Aetherwyn</h1>
+<p class="subtitle">Realm Overview & Campaign Tools</p>
+
+<div class="rule"></div>
+
+        <p class="lead">Aetherwyn is a realm where ancient magic flows through every stone and stream, where three great nations shape the political landscape, and where heroes forge legends that echo through the ages. The current year of 978 AF (After Fracture) represents nearly a millennium since the devastating Fracture shattered reality itself, though the world's true history stretches back thousands of years before this cataclysmic event reset civilization.</p><div class="regions-overview">
+    <div class="region-card">
+        <h4>⚔️ Ironheart Dominion</h4>
+        <p>Industrial powerhouse of steel and ambition, where progress meets tradition in the forges of innovation.</p>
+    </div>
+    <div class="region-card">
+        <h4>🌿 Emerald Legion</h4>
+        <p>Verdant realm touched by Fey magic, where nature and mysticism intertwine around Moonwood Gate's planar portal.</p>
+    </div>
+    <div class="region-card">
+        <h4>☀️ Lightborn Empire</h4>
+        <p>Radiant kingdom blessed by divine light, standing as a beacon of hope and righteous purpose.</p>
+    </div>
+</div>
+
+<div class="world-stats">
+    <div class="stat-box">
+        <span class="stat-number">7</span>
+        <span class="stat-label">Sessions Completed</span>
+    </div>
+    <div class="stat-box">
+        <span class="stat-number">12</span>
+        <span class="stat-label">NPCs Encountered</span>
+    </div>
+    <div class="stat-box">
+        <span class="stat-number">8</span>
+        <span class="stat-label">Locations Explored</span>
+    </div>
+</div>
+
+<div class="tools-grid">
+    <div class="tool-section">
+        <h3>📅 Campaign Calendar</h3>
+        
+        <div class="calendar-controls">
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                <span>Show Passed Days:</span>
+                <div class="toggle-switch active" onclick="togglePassedDays()">
+                    <div class="toggle-slider"></div>
+                </div>
+            </label>
+        </div>
+        
+        <div class="month-info">
+            <strong>Current Date:</strong> 
+            Goldleaf 29, Year 978 AF<br>
+            <strong>Season:</strong> Summer<br>
+            <strong>Era:</strong> After Fracture<br>
+            <em>Golden days of warmth and abundance</em>
+        </div>
+        
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <button class="calendar-nav" onclick="changeMonth(-1)">‹</button>
+                <div class="calendar-title" id="currentMonthTitle">
+                    Goldleaf - Year 978
+                </div>
+                <button class="calendar-nav" onclick="changeMonth(1)">›</button>
+            </div>
+            
+            <div class="calendar-grid">
+                <!-- Calendar days will be generated by JavaScript and appended directly here -->
+            </div>
+        </div>
+        
+        <div style="margin-top: 1rem; font-size: 0.9rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                <div style="display: flex; align-items: center;">
+                    <div style="width: 16px; height: 16px; background: #E6F3FF; border-left: 3px solid #1E40AF; margin-right: 0.5rem;"></div>
+                    <span>⚔️ Campaign Events</span>
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <div style="width: 16px; height: 16px; background: #FEE2E2; border-left: 3px solid #DC2626; margin-right: 0.5rem;"></div>
+                    <span>🎉 Holidays</span>
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <div style="width: 16px; height: 16px; background: #F3E8FF; border-left: 3px solid #7C3AED; margin-right: 0.5rem;"></div>
+                    <span>🌟 World Events</span>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<div class="timeline-section">
+    <h3>🗺️ Campaign Timeline</h3>
+    <div id="monthTimeline" style="font-size: 0.9rem; line-height: 1.6;">
+        <!-- Timeline will be generated by JavaScript based on current month -->
+    </div>
+    
+    <div style="padding: 0.75rem; background: #E6F3FF; border-left: 4px solid #1E40AF; margin-top: 1rem;">
+        <strong>Current Status:</strong> Party has found their way to Serenity Reach, being tasked with a dangerous assassination mission to eliminate Argyle, Lord of the House of Horns.
+    </div>
+</div>
+
+<h2>Active Mysteries</h2>
+
+<div class="callout">
+    <h4>🔍 The Missing Ring</h4>
+    <p>Evidence suggests a powerful magical ring once adorned the massive stone hands in the lava caverns, but has since been removed by unknown parties. Who took it, and where is it now?</p>
+</div>
+
+<blockquote>
+    "In Aetherwyn, every choice echoes through time, and every mystery solved reveals two more waiting in the shadows. The chronicles grow with each decision, each discovery, each moment of heroism."
+</blockquote>
+
+<div class="sig">
+    <span class="smallcaps">The World Awaits</span>
+    <span class="seal">Aetherwyn Chronicles</span>
+</div>
+
+    </div>
+    
+    
+<script>
+// Calendar data from Flask
+const calendarData = {"calendar_settings": {"current_day": 29, "current_month": 6, "days_per_month": 30, "era": "AF", "era_name": "After Fracture", "months_per_year": 8, "show_passed_days": true, "year": 978}, "category": "Campaign Tools", "created": "2025-09-01", "event_types": {"campaign": {"color": "#1E40AF", "icon": "\u2694\ufe0f", "label": "Campaign Event"}, "holiday": {"color": "#DC2626", "icon": "\ud83c\udf89", "label": "Holiday/Festival"}, "personal": {"color": "#059669", "icon": "\ud83d\udcdd", "label": "Personal Note"}, "world_event": {"color": "#7C3AED", "icon": "\ud83c\udf1f", "label": "World Event"}}, "month_names": {"1": "Frostmend", "2": "Snowbreak", "3": "Verdant", "4": "Bloomtide", "5": "Suncrest", "6": "Goldleaf", "7": "Harvestmoon", "8": "Winterfall"}, "months": {"1": {"description": "The coldest month, when ice covers the land and hearth fires burn brightest", "events": {"12": {"description": "Fire ceremonies and forge-blessings to honor the god of fire and craftsmanship during winter\u0027s depth", "title": "Festival of Xeryok the Forgefather", "type": "holiday"}, "28": {"description": "Solemn vigils and judgment ceremonies to honor the goddess of death and retribution, observed in darkness", "title": "Night of Kel\u0027Nixian the Ebon Reckoner", "type": "holiday"}}, "name": "Frostmend", "season": "Winter"}, "2": {"description": "When the worst of winter begins to break and hope returns", "events": {"8": {"description": "Candle processions and courage ceremonies as winter wanes, honoring the god of valor and heroism", "title": "Dawn of Vallorien the Dauntless Champion", "type": "holiday"}, "20": {"description": "Navigation ceremonies and sea blessings to honor the god of exploration and oceans", "title": "Feast of Thalarn the Voyager\u0027s Beacon", "type": "holiday"}}, "name": "Snowbreak", "season": "Late Winter"}, "3": {"description": "The month of renewal, when life returns to the land", "events": {"5": {"description": "Sky ceremonies and weather rituals as nature awakens, honoring the goddess of sky and nature", "title": "Awakening of Aerithia the Celestial Sentry", "type": "holiday"}, "18": {"description": "Forest festivals and beast communion ceremonies honoring the god of wilderness and animals", "title": "Revelry of Sylvanos the Verdant Guardian", "type": "holiday"}}, "name": "Verdant", "season": "Early Spring"}, "4": {"description": "When flowers bloom and magic flows strongest through the land", "events": {"22": {"description": "Scholarly gatherings and magical demonstrations honoring the god of arcane knowledge", "title": "Illumination of Drazmik the Arcane Luminary", "type": "holiday"}}, "name": "Bloomtide", "season": "Spring"}, "5": {"description": "The brightest month, when the sun\u0027s power is at its peak", "events": {"10": {"description": "Justice ceremonies and golden offerings to honor the god of healing and law during summer\u0027s height", "title": "Healing of Mirathis, God of Healing and Peace", "type": "holiday"}, "25": {"description": "Beauty festivals and love celebrations honoring the goddess of love and companionship", "title": "Communion of Ysstheria the Luminous Enchantress", "type": "holiday"}}, "name": "Suncrest", "season": "Early Summer"}, "6": {"description": "Golden days of warmth and abundance", "events": {"7": {"description": "Order ceremonies and justice gatherings honoring the god of law and balance", "title": "Celebration of Forynthis the Harmony Warden", "type": "holiday"}, "13": {"date": "2025-06-13", "description": "A celebration of art and creativity, where bards and artists showcase their talents.", "title": "The Festival of the Muse begins", "type": "holiday"}, "16": {"date": "2025-06-16", "description": "The conclusion of the Festival of the Muse, with final performances and celebrations.", "title": "The Festival of the Muse ends", "type": "holiday"}, "17": {"date": "2025-06-16", "description": "The party encounters Valimir and Hija del la sombre del viento, two bickering people on the road.", "title": "Encountering the Bickering Duo", "type": "campaign"}, "18": {"date": "2025-06-16", "description": "The party arrives at the grand tree city of Moonwood Gate, capital of the Emerald Legion.", "title": "Arrival at Moonwood Gate", "type": "campaign"}, "21": {"date": "2025-06-16", "description": "The party returns to Moonwood Gate to gather supplies for a dragon fight.", "title": "Return to Moonwood Gate", "type": "campaign"}, "22": {"date": "2025-06-16", "description": "The party travels back to Heartbloom Shore, preparing to face a dragon and retrieve a mysterious ring.", "title": "Returning to Heartbloom Shore", "type": "campaign"}, "23": {"date": "2025-06-16", "description": "The party follows the trail of the mysterious ring, leading them toward Dawnmere Hollow.", "title": "The trail of the Ring", "type": "campaign"}, "24": {"date": "2025-06-16", "description": "The party encounters a wandering town, surrounded in fog and mystery.", "title": "Encountering the Wandering Town", "type": "campaign"}, "25": {"date": "2025-06-16", "description": "The party arrives at Serenity Reach, a major city in the Emerald Legion.", "title": "Arrival at Serenity Reach", "type": "campaign"}}, "name": "Goldleaf", "season": "Summer"}, "7": {"description": "The month of gathering, when the year\u0027s work bears fruit", "events": {"6": {"description": "Storm ceremonies and wind rituals as autumn storms begin, honoring the goddess of sky and weather", "title": "Gales of Aerithia the Celestial Sentry", "type": "holiday"}}, "name": "Harvestmoon", "season": "Autumn"}, "8": {"description": "When the year turns toward winter and the cycle begins anew", "events": {}, "name": "Winterfall", "season": "Early Winter"}}, "subtitle": "978 AF (After Fracture) - In-Game Calendar", "tags": ["calendar", "campaign", "events", "timeline", "fracture_era"], "title": "Aetherwyn Calendar", "type": "calendar"};
+let currentMonth = 6;
+let showPassedDays = true;
+
+function renderTimeline() {
+    if (!calendarData.months) return;
+    
+    const monthData = calendarData.months[currentMonth];
+    const timelineContainer = document.getElementById('monthTimeline');
+    
+    // Clear existing timeline
+    timelineContainer.innerHTML = '';
+    
+    if (!monthData.events || Object.keys(monthData.events).length === 0) {
+        timelineContainer.innerHTML = '<div style="color: #666; font-style: italic;">No events this month.</div>';
+        return;
+    }
+    
+    // Sort events by day
+    const sortedEvents = Object.entries(monthData.events)
+        .sort(([dayA], [dayB]) => parseInt(dayA) - parseInt(dayB));
+    
+    sortedEvents.forEach(([day, event]) => {
+        const eventDiv = document.createElement('div');
+        eventDiv.style.marginBottom = '1rem';
+        
+        // Get icon for event type
+        const icons = {
+            'campaign': '⚔️',
+            'holiday': '🎉',
+            'world_event': '🌟',
+            'personal': '📝'
+        };
+        
+        const icon = icons[event.type] || '📅';
+        const sessionText = event.session ? ` (Session ${event.session})` : '';
+        
+        eventDiv.innerHTML = `
+            <strong>${icon} Day ${day}:</strong> ${event.title}${sessionText}<br>
+            <em>${event.description}</em>
+        `;
+        
+        timelineContainer.appendChild(eventDiv);
+    });
+}
+
+function renderCalendar() {
+    if (!calendarData.months) return;
+    
+    const monthData = calendarData.months[currentMonth];
+    const calendarGrid = document.querySelector('.calendar-grid');
+    const monthTitle = document.getElementById('currentMonthTitle');
+    
+    // Update title
+    monthTitle.textContent = `${calendarData.month_names[currentMonth]} - Year ${calendarData.calendar_settings.year}`;
+    
+    // Clear all existing content
+    calendarGrid.innerHTML = '';
+    
+    // Create 30 cells for the 30 days of the month
+    for (let day = 1; day <= 30; day++) {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'calendar-day';
+        
+        // Determine day status
+        const currentDay = calendarData.calendar_settings.current_day;
+        const currentMonthNum = calendarData.calendar_settings.current_month;
+        
+        if (currentMonth < currentMonthNum || (currentMonth === currentMonthNum && day < currentDay)) {
+            dayElement.classList.add('passed');
+        } else if (currentMonth === currentMonthNum && day === currentDay) {
+            dayElement.classList.add('current');
+        } else {
+            dayElement.classList.add('future');
+        }
+        
+        // Add day number
+        const dayNumber = document.createElement('div');
+        dayNumber.className = 'day-number';
+        dayNumber.textContent = day;
+        dayElement.appendChild(dayNumber);
+        
+        // Add events for this day
+        const eventsContainer = document.createElement('div');
+        eventsContainer.className = 'day-events';
+        
+        if (monthData.events && monthData.events[day]) {
+            const event = monthData.events[day];
+            const eventElement = document.createElement('div');
+            eventElement.className = `event ${event.type}`;
+            eventElement.textContent = event.title;
+            eventElement.title = event.description + (event.session ? ` (Session ${event.session})` : '');
+            eventsContainer.appendChild(eventElement);
+        }
+        
+        dayElement.appendChild(eventsContainer);
+        
+        // Apply passed days filter
+        if (!showPassedDays && dayElement.classList.contains('passed')) {
+            dayElement.style.opacity = '0.3';
+        } else {
+            dayElement.style.opacity = '1';
+        }
+        
+        calendarGrid.appendChild(dayElement);
+    }
+    
+    // Also update the timeline when calendar changes
+    renderTimeline();
+}
+
+function changeMonth(direction) {
+    const newMonth = currentMonth + direction;
+    if (newMonth >= 1 && newMonth <= 8) {
+        currentMonth = newMonth;
+        renderCalendar(); // This will also call renderTimeline()
+    }
+}
+
+function togglePassedDays() {
+    showPassedDays = !showPassedDays;
+    const toggle = document.querySelector('.toggle-switch');
+    toggle.classList.toggle('active', showPassedDays);
+    renderCalendar(); // This will also call renderTimeline()
+}
+
+// Initialize calendar when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    renderCalendar();
+});
+</script>
+
+</body>
+</html>
